@@ -6,11 +6,13 @@ import CardContent from "@mui/material/CardContent";
 import CardMedia from "@mui/material/CardMedia";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
+import { useTheme } from "@mui/material/styles";
 import Brewery from "../interfaces/Brewery";
 
 const BreweryCard: React.FC<Brewery> = (brewery) => {
   const { name, city, id, state } = brewery;
   const navigate = useNavigate();
+  const theme = useTheme();
 
   return (
     <Card
@@ -18,7 +20,7 @@ const BreweryCard: React.FC<Brewery> = (brewery) => {
       sx={{
         maxWidth: 345,
         height: 350,
-        backgroundColor: "#F5F5F5",
+        backgroundColor: theme.palette.mode === "dark" ? theme.palette.grey[900] : theme.palette.background.paper,
         borderRadius: "0.5em",
         display: "flex",
         flexDirection: "column",
@@ -31,10 +33,10 @@ const BreweryCard: React.FC<Brewery> = (brewery) => {
         title={name}
       />
       <CardContent>
-        <Typography gutterBottom variant="h5" component="div">
+        <Typography gutterBottom variant="h5" component="div" sx={{ color: theme.palette.text.primary }}>
           {name}
         </Typography>
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant="body2" sx={{ color: theme.palette.text.secondary }}>
           {city}, {state}
         </Typography>
       </CardContent>
