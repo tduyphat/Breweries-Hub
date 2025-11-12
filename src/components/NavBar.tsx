@@ -134,6 +134,19 @@ const NavBar = () => {
               </Button>
             ))}
           </Box>
+          <Box sx={{ display: "flex", alignItems: "center", ml: 2 }}>
+            {isDarkMode ? <Brightness4Icon /> : <Brightness7Icon />}
+            <Switch
+              checked={isDarkMode}
+              onChange={toggleDarkMode}
+              sx={{
+                color: "white",
+                "& .MuiSwitch-switchBase.Mui-checked": {
+                  color: "#90caf9",
+                },
+              }}
+            />
+          </Box>
         </Toolbar>
       </Container>
     </AppBar>
