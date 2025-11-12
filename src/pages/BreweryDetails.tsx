@@ -7,6 +7,7 @@ import CardMedia from "@mui/material/CardMedia";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
 import Link from "@mui/material/Link";
+import { useTheme } from "@mui/material/styles";
 
 import Brewery from "../interfaces/Brewery";
 
@@ -14,6 +15,7 @@ const BreweryDetails = () => {
   const [brewery, setBrewery] = useState<Brewery>();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const theme = useTheme();
 
   const { id } = useParams();
 
@@ -55,7 +57,7 @@ const BreweryDetails = () => {
             sx={{
               width: 500,
               height: 400,
-              backgroundColor: "#F5F5F5",
+              backgroundColor: theme.palette.mode === "dark" ? theme.palette.grey[900] : theme.palette.background.paper,
               borderRadius: "0.5em",
             }}
           >
@@ -65,10 +67,10 @@ const BreweryDetails = () => {
               title={brewery.name}
             />
             <CardContent>
-              <Typography gutterBottom variant="h5" component="div">
+              <Typography gutterBottom variant="h5" component="div" sx={{ color: theme.palette.text.primary }}>
                 {brewery.name}
               </Typography>
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{ color: theme.palette.text.secondary }}>
                 Address: {brewery.address_1}, {brewery.city}, {brewery.state},{" "}
                 {brewery.country}
                 <br />
@@ -84,7 +86,7 @@ const BreweryDetails = () => {
                 <br />
                 Website:{" "}
                 {brewery.website_url ? (
-                  <Link href={brewery.website_url} color="inherit">
+                  <Link href={brewery.website_url} sx={{ color: theme.palette.mode === "dark" ? "#90caf9" : "inherit" }}>
                     {brewery.website_url}
                   </Link>
                 ) : (
