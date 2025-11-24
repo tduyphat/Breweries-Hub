@@ -83,9 +83,17 @@ function Home() {
           handleLimitChange={handleLimitChange}
         />
       </FiltersContainer>
-      {error && !loading && <p>There is an error!</p>}
+      {error && !loading && (
+        <Typography sx={{ color: isDarkMode ? "#ff6b6b" : "error" }}>
+          There is an error!
+        </Typography>
+      )}
 
-      {!error && loading && <p>Loading...</p>}
+      {!error && loading && (
+        <Typography sx={{ color: isDarkMode ? "#ffffff" : "inherit" }}>
+          Loading...
+        </Typography>
+      )}
 
       {filteredBreweries.length === 0 && !loading && !error && (
         <Box
@@ -95,7 +103,9 @@ function Home() {
             alignItems: "center",
           }}
         >
-          <i>No results matched your search.</i>
+          <Typography sx={{ color: isDarkMode ? "#b0b0b0" : "inherit" }}>
+            No results matched your search.
+          </Typography>
         </Box>
       )}
 
