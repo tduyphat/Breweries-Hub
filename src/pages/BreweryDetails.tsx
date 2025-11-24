@@ -39,9 +39,17 @@ const BreweryDetails = () => {
 
   return (
     <>
-      {error && !loading && <p>There is an error!</p>}
+      {error && !loading && (
+        <Typography sx={{ color: isDarkMode ? "#ff6b6b" : "error" }}>
+          There is an error!
+        </Typography>
+      )}
 
-      {!error && loading && <p>Loading...</p>}
+      {!error && loading && (
+        <Typography sx={{ color: isDarkMode ? "#ffffff" : "inherit" }}>
+          Loading...
+        </Typography>
+      )}
 
       {brewery && !error && !loading && (
         <Box
@@ -57,7 +65,7 @@ const BreweryDetails = () => {
             sx={{
               width: 500,
               height: 400,
-              backgroundColor: "#F5F5F5",
+              backgroundColor: isDarkMode ? "#1e1e1e" : "#F5F5F5",
               borderRadius: "0.5em",
             }}
           >
@@ -67,10 +75,18 @@ const BreweryDetails = () => {
               title={brewery.name}
             />
             <CardContent>
-              <Typography gutterBottom variant="h5" component="div">
+              <Typography
+                gutterBottom
+                variant="h5"
+                component="div"
+                sx={{ color: isDarkMode ? "#ffffff" : "inherit" }}
+              >
                 {brewery.name}
               </Typography>
-              <Typography variant="body2" color="text.secondary">
+              <Typography
+                variant="body2"
+                sx={{ color: isDarkMode ? "#b0b0b0" : "text.secondary" }}
+              >
                 Address: {brewery.address_1}, {brewery.city}, {brewery.state},{" "}
                 {brewery.country}
                 <br />
@@ -86,7 +102,10 @@ const BreweryDetails = () => {
                 <br />
                 Website:{" "}
                 {brewery.website_url ? (
-                  <Link href={brewery.website_url} color="inherit">
+                  <Link
+                    href={brewery.website_url}
+                    sx={{ color: isDarkMode ? "#64b5f6" : "inherit" }}
+                  >
                     {brewery.website_url}
                   </Link>
                 ) : (
