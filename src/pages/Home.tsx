@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import axios, { AxiosError } from "axios";
 import Box from "@mui/material/Box";
+import Typography from "@mui/material/Typography";
 import { SelectChangeEvent } from "@mui/material/Select";
 
 import Brewery from "../interfaces/Brewery";
@@ -11,6 +12,7 @@ import CardsContainer from "../components/CardsContainer";
 import AppPagination from "../components/AppPagination";
 import ReturnsLimiter from "../components/ReturnsLimiter";
 import BreweriesSorter from "../components/BreweriesSorter";
+import { useTheme } from "../contexts/ThemeContext";
 
 function Home() {
   const [breweries, setBreweries] = useState<Brewery[]>([]);
