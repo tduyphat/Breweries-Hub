@@ -12,6 +12,7 @@ import Brewery from "../interfaces/Brewery";
 import { useTheme } from "../contexts/ThemeContext";
 
 const BreweryDetails = () => {
+  const { isDarkMode } = useTheme();
   const [brewery, setBrewery] = useState<Brewery>();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
