@@ -19,6 +19,10 @@ const pages = [
     path: "/",
   },
   {
+    title: "PRICING",
+    path: "/pricing",
+  },
+  {
     title: "CONTACT",
     path: "/contact",
   }
