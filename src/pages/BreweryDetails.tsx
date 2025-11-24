@@ -9,6 +9,7 @@ import Box from "@mui/material/Box";
 import Link from "@mui/material/Link";
 
 import Brewery from "../interfaces/Brewery";
+import { useTheme } from "../contexts/ThemeContext";
 
 const BreweryDetails = () => {
   const [brewery, setBrewery] = useState<Brewery>();
