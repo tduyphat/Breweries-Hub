@@ -32,7 +32,13 @@ const BreweryCard: React.FC<Brewery> = (brewery) => {
         image={`https://robohash.org/${name}.png?size=200x200`}
         title={name}
       />
-      <CardContent>
+      <CardContent sx={{ padding: "41px 16px 16px" }}>
+        <Typography
+          variant="body2"
+          sx={{ color: isDarkMode ? "#b0b0b0" : "text.secondary" }}
+        >
+          {city}, {state}
+        </Typography>
         <Typography
           gutterBottom
           variant="h5"
@@ -40,12 +46,6 @@ const BreweryCard: React.FC<Brewery> = (brewery) => {
           sx={{ color: isDarkMode ? "#ffffff" : "inherit" }}
         >
           {name}
-        </Typography>
-        <Typography
-          variant="body2"
-          sx={{ color: isDarkMode ? "#b0b0b0" : "text.secondary" }}
-        >
-          {city}, {state}
         </Typography>
       </CardContent>
       <CardActions>
