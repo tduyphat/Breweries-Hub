@@ -42,7 +42,11 @@ const MyForm: React.FC = () => {
           height: "100vh",
         }}
       >
-        <Typography variant="h5" gutterBottom>
+        <Typography
+          variant="h5"
+          gutterBottom
+          sx={{ color: isDarkMode ? "#ffffff" : "inherit" }}
+        >
           Leave us a message!
         </Typography>
         <form onSubmit={handleSubmit(onSubmit)} style={{ width: "100%" }}>
