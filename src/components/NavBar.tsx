@@ -131,6 +131,14 @@ const NavBar = () => {
               </Button>
             ))}
           </Box>
+          <IconButton
+            onClick={toggleDarkMode}
+            color="inherit"
+            sx={{ ml: 2 }}
+            title={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
+          >
+            {isDarkMode ? <Brightness7 /> : <Brightness4 />}
+          </IconButton>
         </Toolbar>
       </Container>
     </AppBar>
