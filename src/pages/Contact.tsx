@@ -67,6 +67,18 @@ const MyForm: React.FC = () => {
                     fullWidth
                     error={!!errors.name}
                     helperText={errors.name?.message}
+                    sx={{
+                      "& .MuiOutlinedInput-root": {
+                        color: isDarkMode ? "#ffffff" : "inherit",
+                      },
+                      "& .MuiOutlinedInput-root fieldset": {
+                        borderColor: isDarkMode ? "#424242" : "inherit",
+                      },
+                      "& .MuiInputBase-input::placeholder": {
+                        color: isDarkMode ? "#888888" : "inherit",
+                        opacity: 1,
+                      },
+                    }}
                   />
                 )}
               />
@@ -87,6 +99,18 @@ const MyForm: React.FC = () => {
                     fullWidth
                     error={!!errors.email}
                     helperText={errors.email?.message}
+                    sx={{
+                      "& .MuiOutlinedInput-root": {
+                        color: isDarkMode ? "#ffffff" : "inherit",
+                      },
+                      "& .MuiOutlinedInput-root fieldset": {
+                        borderColor: isDarkMode ? "#424242" : "inherit",
+                      },
+                      "& .MuiInputBase-input::placeholder": {
+                        color: isDarkMode ? "#888888" : "inherit",
+                        opacity: 1,
+                      },
+                    }}
                   />
                 )}
               />
@@ -107,6 +131,18 @@ const MyForm: React.FC = () => {
                     fullWidth
                     error={!!errors.subject}
                     helperText={errors.subject?.message}
+                    sx={{
+                      "& .MuiOutlinedInput-root": {
+                        color: isDarkMode ? "#ffffff" : "inherit",
+                      },
+                      "& .MuiOutlinedInput-root fieldset": {
+                        borderColor: isDarkMode ? "#424242" : "inherit",
+                      },
+                      "& .MuiInputBase-input::placeholder": {
+                        color: isDarkMode ? "#888888" : "inherit",
+                        opacity: 1,
+                      },
+                    }}
                   />
                 )}
               />
@@ -129,6 +165,18 @@ const MyForm: React.FC = () => {
                     rows={4}
                     error={!!errors.message}
                     helperText={errors.message?.message}
+                    sx={{
+                      "& .MuiOutlinedInput-root": {
+                        color: isDarkMode ? "#ffffff" : "inherit",
+                      },
+                      "& .MuiOutlinedInput-root fieldset": {
+                        borderColor: isDarkMode ? "#424242" : "inherit",
+                      },
+                      "& .MuiInputBase-input::placeholder": {
+                        color: isDarkMode ? "#888888" : "inherit",
+                        opacity: 1,
+                      },
+                    }}
                   />
                 )}
               />
