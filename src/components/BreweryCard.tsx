@@ -7,10 +7,12 @@ import CardMedia from "@mui/material/CardMedia";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import Brewery from "../interfaces/Brewery";
+import { useTheme } from "../contexts/ThemeContext";
 
 const BreweryCard: React.FC<Brewery> = (brewery) => {
   const { name, city, id, state } = brewery;
   const navigate = useNavigate();
+  const { isDarkMode } = useTheme();
 
   return (
     <Card
