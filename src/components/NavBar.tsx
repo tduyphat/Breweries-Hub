@@ -9,8 +9,9 @@ import MenuIcon from "@mui/icons-material/Menu";
 import Container from "@mui/material/Container";
 import Button from "@mui/material/Button";
 import MenuItem from "@mui/material/MenuItem";
-import { CoffeeMakerOutlined } from "@mui/icons-material";
+import { CoffeeMakerOutlined, Brightness4, Brightness7 } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
+import { useTheme } from "../contexts/ThemeContext";
 
 const pages = [
   {
