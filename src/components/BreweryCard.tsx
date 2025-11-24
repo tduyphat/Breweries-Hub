@@ -20,7 +20,7 @@ const BreweryCard: React.FC<Brewery> = (brewery) => {
       sx={{
         maxWidth: 345,
         height: 350,
-        backgroundColor: "#F5F5F5",
+        backgroundColor: isDarkMode ? "#1e1e1e" : "#F5F5F5",
         borderRadius: "0.5em",
         display: "flex",
         flexDirection: "column",
@@ -33,15 +33,27 @@ const BreweryCard: React.FC<Brewery> = (brewery) => {
         title={name}
       />
       <CardContent>
-        <Typography gutterBottom variant="h5" component="div">
+        <Typography
+          gutterBottom
+          variant="h5"
+          component="div"
+          sx={{ color: isDarkMode ? "#ffffff" : "inherit" }}
+        >
           {name}
         </Typography>
-        <Typography variant="body2" color="text.secondary">
+        <Typography
+          variant="body2"
+          sx={{ color: isDarkMode ? "#b0b0b0" : "text.secondary" }}
+        >
           {city}, {state}
         </Typography>
       </CardContent>
       <CardActions>
-        <Button size="small" onClick={() => navigate(`${id}`)}>
+        <Button
+          size="small"
+          onClick={() => navigate(`${id}`)}
+          sx={{ color: isDarkMode ? "#64b5f6" : "primary" }}
+        >
           Learn More
         </Button>
       </CardActions>
