@@ -5,6 +5,7 @@ import Home from "./pages/Home";
 import BreweryDetails from "./pages/BreweryDetails";
 import ErrorPage from "./pages/ErrorPage";
 import Contact from "./pages/Contact";
+import { ThemeProvider } from "./contexts/ThemeContext";
 
 const App = () => {
   const router = createBrowserRouter([
@@ -28,7 +29,11 @@ const App = () => {
       ],
     },
   ]);
-  return <RouterProvider router={router} />;
+  return (
+    <ThemeProvider>
+      <RouterProvider router={router} />
+    </ThemeProvider>
+  );
 };
 
 export default App;
