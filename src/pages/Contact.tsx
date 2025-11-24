@@ -12,6 +12,7 @@ import FormData from "../interfaces/FormData";
 import { useTheme } from "../contexts/ThemeContext";
 
 const MyForm: React.FC = () => {
+  const { isDarkMode } = useTheme();
   const {
     control,
     handleSubmit,
