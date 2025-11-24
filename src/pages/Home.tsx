@@ -15,6 +15,7 @@ import BreweriesSorter from "../components/BreweriesSorter";
 import { useTheme } from "../contexts/ThemeContext";
 
 function Home() {
+  const { isDarkMode } = useTheme();
   const [breweries, setBreweries] = useState<Brewery[]>([]);
   const [filteredBreweries, setFilteredBreweries] = useState(breweries);
   const [searchField, setSearchField] = useState("");
