@@ -7,10 +7,12 @@ import CardMedia from "@mui/material/CardMedia";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import Brewery from "../interfaces/Brewery";
+import { useTheme } from "../contexts/ThemeContext";
 
 const BreweryCard: React.FC<Brewery> = (brewery) => {
   const { name, city, id, state } = brewery;
   const navigate = useNavigate();
+  const { isDarkMode } = useTheme();
 
   return (
     <Card
@@ -18,7 +20,7 @@ const BreweryCard: React.FC<Brewery> = (brewery) => {
       sx={{
         maxWidth: 345,
         height: 350,
-        backgroundColor: "#F5F5F5",
+        backgroundColor: isDarkMode ? "#1e1e1e" : "#F5F5F5",
         borderRadius: "0.5em",
         display: "flex",
         flexDirection: "column",
@@ -30,16 +32,28 @@ const BreweryCard: React.FC<Brewery> = (brewery) => {
         image={`https://robohash.org/${name}.png?size=200x200`}
         title={name}
       />
-      <CardContent>
-        <Typography gutterBottom variant="h5" component="div">
+      <CardContent sx={{ padding: "41px 16px 16px" }}>
+        <Typography
+          gutterBottom
+          variant="h5"
+          component="div"
+          sx={{ color: isDarkMode ? "#ffffff" : "inherit" }}
+        >
           {name}
         </Typography>
-        <Typography variant="body2" color="text.secondary">
+        <Typography
+          variant="body2"
+          sx={{ color: isDarkMode ? "#b0b0b0" : "text.secondary" }}
+        >
           {city}, {state}
         </Typography>
       </CardContent>
       <CardActions>
-        <Button size="small" onClick={() => navigate(`${id}`)}>
+        <Button
+          size="small"
+          onClick={() => navigate(`${id}`)}
+          sx={{ color: isDarkMode ? "#64b5f6" : "primary" }}
+        >
           Learn More
         </Button>
       </CardActions>

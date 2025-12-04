@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import axios, { AxiosError } from "axios";
 import Box from "@mui/material/Box";
+import Typography from "@mui/material/Typography";
 import { SelectChangeEvent } from "@mui/material/Select";
 
 import Brewery from "../interfaces/Brewery";
@@ -11,8 +12,10 @@ import CardsContainer from "../components/CardsContainer";
 import AppPagination from "../components/AppPagination";
 import ReturnsLimiter from "../components/ReturnsLimiter";
 import BreweriesSorter from "../components/BreweriesSorter";
+import { useTheme } from "../contexts/ThemeContext";
 
 function Home() {
+  const { isDarkMode } = useTheme();
   const [breweries, setBreweries] = useState<Brewery[]>([]);
   const [filteredBreweries, setFilteredBreweries] = useState(breweries);
   const [searchField, setSearchField] = useState("");
@@ -80,9 +83,17 @@ function Home() {
           handleLimitChange={handleLimitChange}
         />
       </FiltersContainer>
-      {error && !loading && <p>There is an error!</p>}
+      {error && !loading && (
+        <Typography sx={{ color: isDarkMode ? "#ff6b6b" : "error" }}>
+          There is an error!
+        </Typography>
+      )}
 
-      {!error && loading && <p>Loading...</p>}
+      {!error && loading && (
+        <Typography sx={{ color: isDarkMode ? "#ffffff" : "inherit" }}>
+          Loading...
+        </Typography>
+      )}
 
       {filteredBreweries.length === 0 && !loading && !error && (
         <Box
@@ -92,7 +103,9 @@ function Home() {
             alignItems: "center",
           }}
         >
-          <i>No results matched your search.</i>
+          <Typography sx={{ color: isDarkMode ? "#b0b0b0" : "inherit" }}>
+            No results matched your search.
+          </Typography>
         </Box>
       )}
 

@@ -9,13 +9,18 @@ import MenuIcon from "@mui/icons-material/Menu";
 import Container from "@mui/material/Container";
 import Button from "@mui/material/Button";
 import MenuItem from "@mui/material/MenuItem";
-import { CoffeeMakerOutlined } from "@mui/icons-material";
+import { CoffeeMakerOutlined, Brightness4, Brightness7 } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
+import { useTheme } from "../contexts/ThemeContext";
 
 const pages = [
   {
     title: "HOME",
     path: "/",
+  },
+  {
+    title: "PRICING",
+    path: "/pricing",
   },
   {
     title: "CONTACT",
@@ -25,6 +30,7 @@ const pages = [
 
 const NavBar = () => {
   const navigate = useNavigate();
+  const { isDarkMode, toggleDarkMode } = useTheme();
 
   const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(
     null
@@ -129,6 +135,14 @@ const NavBar = () => {
               </Button>
             ))}
           </Box>
+          <IconButton
+            onClick={toggleDarkMode}
+            color="inherit"
+            sx={{ ml: 2 }}
+            title={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
+          >
+            {isDarkMode ? <Brightness7 /> : <Brightness4 />}
+          </IconButton>
         </Toolbar>
       </Container>
     </AppBar>
