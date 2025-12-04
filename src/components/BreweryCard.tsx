@@ -34,18 +34,18 @@ const BreweryCard: React.FC<Brewery> = (brewery) => {
       />
       <CardContent sx={{ padding: "41px 16px 16px" }}>
         <Typography
-          variant="body2"
-          sx={{ color: isDarkMode ? "#b0b0b0" : "text.secondary" }}
-        >
-          {city}, {state}
-        </Typography>
-        <Typography
           gutterBottom
           variant="h5"
           component="div"
           sx={{ color: isDarkMode ? "#ffffff" : "inherit" }}
         >
           {name}
+        </Typography>
+        <Typography
+          variant="body2"
+          sx={{ color: isDarkMode ? "#b0b0b0" : "text.secondary" }}
+        >
+          {city}, {state}
         </Typography>
       </CardContent>
       <CardActions>
